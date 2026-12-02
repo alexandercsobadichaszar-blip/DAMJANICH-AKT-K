@@ -1,0 +1,1726 @@
+
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAMJANICH ÜGY | ARCHÍVUM</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#090a0d;
+--panel:#11141a;
+--panel2:#171b23;
+--text:#e9e9ed;
+--muted:#858994;
+--red:#e43b40;
+--line:#282d37;
+--glow:#e43b4050;
+}
+
+[data-theme="light"]{
+--bg:#e6e5e0;
+--panel:#f4f2ec;
+--panel2:#dedbd2;
+--text:#17191e;
+--muted:#77736d;
+--line:#c6c1b6;
+--glow:#e43b4020;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Space Grotesk',sans-serif;
+overflow-x:hidden;
+transition:.3s;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+.noise{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:20;
+opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+header{
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 6%;
+border-bottom:1px solid var(--line);
+background:var(--bg);
+position:sticky;
+top:0;
+z-index:15;
+}
+
+.logo{
+font-size:20px;
+font-weight:700;
+letter-spacing:3px;
+color:var(--text);
+text-decoration:none;
+}
+
+.logo span{color:var(--red)}
+
+nav{display:flex;gap:25px}
+
+nav a{
+font-family:'DM Mono',monospace;
+font-size:10px;
+letter-spacing:1px;
+text-decoration:none;
+color:var(--muted);
+transition:.2s;
+}
+
+nav a:hover{color:var(--red)}
+
+.icon-btn{
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--text);
+width:40px;
+height:40px;
+border-radius:10px;
+font-size:17px;
+}
+
+.hero{
+min-height:690px;
+position:relative;
+display:flex;
+align-items:center;
+padding:90px 10%;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 75% 45%,#502326 0%,transparent 36%),
+radial-gradient(ellipse at 20% 80%,#18202b 0%,transparent 45%),
+linear-gradient(130deg,#090a0d,#17151a 60%,#090a0d);
+}
+
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#090a0d 0%,transparent 100%);
+}
+
+.hero-grid{
+position:absolute;
+bottom:-100px;
+left:0;
+width:100%;
+height:350px;
+transform:perspective(300px) rotateX(55deg);
+transform-origin:bottom;
+background:
+linear-gradient(#e43b4030 1px,transparent 1px),
+linear-gradient(90deg,#e43b4020 1px,transparent 1px);
+background-size:55px 55px;
+mask-image:linear-gradient(transparent,black);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:720px;
+}
+
+.eyebrow{
+font-family:'DM Mono',monospace;
+font-size:10px;
+letter-spacing:3px;
+color:var(--red);
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:clamp(65px,11vw,135px);
+line-height:.83;
+letter-spacing:-7px;
+font-weight:700;
+margin-bottom:35px;
+}
+
+.hero h1 span{
+color:var(--red);
+text-shadow:0 0 50px #e43b4050;
+}
+
+.hero-description{
+max-width:460px;
+line-height:1.8;
+color:#b0b1b8;
+font-size:16px;
+margin-bottom:35px;
+}
+
+.primary-btn{
+background:var(--red);
+color:white;
+border:0;
+padding:17px 26px;
+border-radius:5px;
+font-size:11px;
+letter-spacing:2px;
+font-weight:700;
+transition:.2s;
+box-shadow:0 0 35px #e43b4035;
+}
+
+.primary-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 45px #e43b4070;
+}
+
+.hero-date{
+margin-top:30px;
+font-family:'DM Mono',monospace;
+font-size:10px;
+letter-spacing:3px;
+color:#aaa;
+}
+
+.blur-date{
+display:inline-block;
+filter:blur(5px);
+user-select:none;
+}
+
+.hero-stamp{
+position:absolute;
+right:12%;
+top:25%;
+border:1px solid #e43b4080;
+color:#e43b40;
+padding:20px;
+font-size:18px;
+font-weight:700;
+letter-spacing:3px;
+transform:rotate(9deg);
+line-height:1.5;
+box-shadow:0 0 30px #e43b4015;
+}
+
+.hero-bottom{
+position:absolute;
+bottom:25px;
+left:6%;
+right:6%;
+display:flex;
+justify-content:space-between;
+font-family:'DM Mono',monospace;
+font-size:9px;
+letter-spacing:2px;
+color:#777;
+z-index:2;
+}
+
+.section{
+padding:100px 9%;
+border-bottom:1px solid var(--line);
+}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:35px;
+gap:20px;
+}
+
+.section h2{
+font-size:clamp(32px,5vw,55px);
+letter-spacing:-2px;
+}
+
+.section h2 em{
+color:var(--red);
+font-style:normal;
+}
+
+.section-index{
+font-family:'DM Mono',monospace;
+font-size:10px;
+color:var(--muted);
+}
+
+.section-desc{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+}
+
+/* JÁTÉK */
+
+.game-section{
+background:
+radial-gradient(ellipse at 50% 40%,#32171925,transparent 65%);
+}
+
+.game-stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:25px;
+}
+
+.stat{
+background:var(--panel);
+border:1px solid var(--line);
+padding:22px;
+border-radius:10px;
+}
+
+.stat small{
+font-family:'DM Mono',monospace;
+font-size:9px;
+color:var(--muted);
+letter-spacing:2px;
+}
+
+.stat strong{
+display:block;
+font-size:30px;
+margin-top:10px;
+}
+
+.stat strong.red{color:var(--red)}
+
+.game-container{
+background:#08090d;
+border:1px solid #34313a;
+border-radius:14px;
+overflow:hidden;
+position:relative;
+box-shadow:0 20px 70px #0008;
+}
+
+.game-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 22px;
+background:#11141a;
+border-bottom:1px solid #282d37;
+font-family:'DM Mono',monospace;
+font-size:10px;
+letter-spacing:2px;
+color:#aaa;
+}
+
+.game-status{
+color:#e43b40;
+}
+
+canvas{
+display:block;
+width:100%;
+height:auto;
+background:#10131a;
+touch-action:pan-y;
+}
+
+.game-controls{
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+background:#11141a;
+}
+
+.game-controls p{
+font-family:'DM Mono',monospace;
+font-size:10px;
+color:#858994;
+line-height:1.8;
+}
+
+.game-button{
+background:var(--red);
+border:0;
+color:white;
+padding:14px 25px;
+border-radius:5px;
+font-weight:700;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.game-button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.mobile-controls{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:18px;
+}
+
+.mobile-controls button{
+width:65px;
+height:55px;
+background:var(--panel2);
+color:white;
+border:1px solid var(--line);
+border-radius:10px;
+font-size:22px;
+}
+
+.mobile-controls button:active{
+background:var(--red);
+}
+
+.game-info{
+display:flex;
+justify-content:space-between;
+gap:15px;
+margin-top:15px;
+color:var(--muted);
+font-family:'DM Mono',monospace;
+font-size:9px;
+letter-spacing:1px;
+}
+
+/* KÜLDETÉSEK */
+
+.goal-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-top:35px;
+}
+
+.goal{
+background:var(--panel);
+border:1px solid var(--line);
+padding:20px;
+border-radius:10px;
+}
+
+.goal span{
+font-family:'DM Mono',monospace;
+color:var(--red);
+font-size:11px;
+}
+
+.goal b{
+display:block;
+font-size:13px;
+margin:15px 0;
+}
+
+.goal-track{
+height:4px;
+background:var(--line);
+border-radius:10px;
+overflow:hidden;
+}
+
+.goal-track i{
+display:block;
+height:100%;
+background:var(--red);
+width:0;
+transition:1s;
+}
+
+/* GALÉRIA */
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.gallery-card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+.gallery-card:hover{
+transform:translateY(-5px);
+border-color:#e43b4080;
+}
+
+.gallery-image{
+height:240px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:90px;
+position:relative;
+overflow:hidden;
+}
+
+.heart-image{background:linear-gradient(135deg,#40252d,#11141a)}
+.cell-image{background:linear-gradient(135deg,#6a5944,#11141a)}
+.camera-image{background:linear-gradient(135deg,#273440,#090b10)}
+.cinema-image{background:linear-gradient(135deg,#49362b,#100d0c)}
+
+.heart{color:#bd343c;text-shadow:0 0 50px red}
+.bars{width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 35px,#000 36px 41px)}
+.camera-shape{width:125px;height:85px;background:#17191c;border:3px solid #8a8b8b;border-radius:12px;position:relative}
+.camera-shape:after{content:"";position:absolute;width:55px;height:55px;border:6px solid #666;border-radius:50%;left:30px;top:10px;background:#08090d}
+.screen-date{font-family:'DM Mono',monospace;color:#d9b786;font-size:25px}
+.seats{position:absolute;bottom:40px;color:#d9b786;font-size:20px}
+
+.gallery-card.locked .gallery-image{
+filter:grayscale(1) brightness(.3);
+}
+
+.gallery-meta{
+display:flex;
+justify-content:space-between;
+padding:20px;
+gap:10px;
+font-size:11px;
+}
+
+.gallery-meta span{color:var(--red)}
+.lock-status{
+padding:0 20px 20px;
+font-family:'DM Mono',monospace;
+font-size:9px;
+letter-spacing:1px;
+color:var(--muted);
+}
+
+/* ÚJSÁG */
+
+.newspaper{
+background:#e5ddca;
+color:#24211d;
+padding:35px;
+border-radius:3px;
+max-width:950px;
+margin:auto;
+box-shadow:0 20px 60px #0005;
+}
+
+.paper-head{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+font-family:Georgia,serif;
+font-size:12px;
+font-weight:bold;
+}
+
+.paper-line{
+border-top:3px double #24211d;
+margin:20px 0;
+}
+
+.newspaper h3{
+font-family:Georgia,serif;
+font-size:clamp(35px,6vw,65px);
+line-height:.95;
+margin:25px 0;
+}
+
+.newspaper h4{
+font-size:25px;
+color:#a52c27;
+margin-bottom:25px;
+}
+
+.paper-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.mansion-art{
+height:250px;
+background:linear-gradient(#77756d,#25211d);
+position:relative;
+overflow:hidden;
+}
+
+.mansion{
+position:absolute;
+bottom:20px;
+left:20%;
+width:60%;
+height:120px;
+background:#696052;
+}
+
+.roof{
+position:absolute;
+top:-35px;
+left:-10px;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:40px solid #28231d;
+}
+
+.facade{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+padding:20px;
+gap:12px;
+}
+
+.facade i{
+height:35px;
+background:#171817;
+border:2px solid #aa997b;
+}
+
+.facade b{
+position:absolute;
+bottom:0;
+left:42%;
+height:50px;
+width:25px;
+background:#211e19;
+}
+
+.paper-copy{
+font-family:Georgia,serif;
+font-size:14px;
+line-height:1.8;
+}
+
+.paper-copy p{margin-bottom:15px}
+
+.paper-note{
+font-weight:bold;
+font-size:10px;
+border-top:1px solid #888;
+padding-top:12px;
+}
+
+.paper-footer{
+display:flex;
+justify-content:space-between;
+margin-top:25px;
+padding-top:15px;
+border-top:2px solid #24211d;
+font-size:10px;
+}
+
+/* HANGTÁR */
+
+.cassette-list{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.cassette{
+display:flex;
+align-items:center;
+gap:20px;
+padding:25px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+color:var(--text);
+text-align:left;
+width:100%;
+transition:.2s;
+}
+
+.cassette:hover{
+border-color:var(--red);
+transform:translateX(5px);
+}
+
+.cassette-no{
+font-size:25px;
+color:var(--red);
+}
+
+.cassette-info{flex:1}
+.cassette-info b{display:block;letter-spacing:2px}
+.cassette-info small{display:block;color:var(--muted);margin-top:8px}
+.cassette-play{font-size:22px;color:var(--red)}
+
+.music-note{
+margin-top:25px;
+font-family:'DM Mono',monospace;
+font-size:10px;
+color:var(--muted);
+}
+
+/* TOPLISTA */
+
+.rank-account{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+padding:25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+margin-bottom:25px;
+}
+
+.rank-account small{
+color:var(--muted);
+font-family:'DM Mono',monospace;
+font-size:9px;
+}
+
+.rank-account strong{display:block;margin-top:10px}
+
+.leaderboard{
+border:1px solid var(--line);
+border-radius:10px;
+overflow:hidden;
+background:var(--panel);
+}
+
+.leader-head,.leader-row{
+display:grid;
+grid-template-columns:70px 1fr 100px;
+gap:15px;
+padding:20px;
+border-bottom:1px solid var(--line);
+}
+
+.leader-head{
+font-family:'DM Mono',monospace;
+font-size:10px;
+color:var(--muted);
+}
+
+.rank-number{color:var(--red)}
+.rank-row b{color:var(--red)}
+.empty-rank{padding:30px;color:var(--muted);font-size:11px}
+
+/* FOOTER */
+
+footer{
+padding:35px 6%;
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+font-family:'DM Mono',monospace;
+font-size:9px;
+letter-spacing:1px;
+color:var(--muted);
+}
+
+footer a{color:var(--red);text-decoration:none}
+
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:var(--red);
+color:white;
+padding:15px 25px;
+border-radius:7px;
+font-size:11px;
+z-index:30;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+text-align:center;
+max-width:90%;
+}
+
+.toast.show{opacity:1}
+
+@media(max-width:750px){
+header{height:auto;min-height:70px;padding:15px 5%;flex-wrap:wrap}
+nav{order:3;width:100%;justify-content:center;gap:14px;flex-wrap:wrap}
+nav a{font-size:9px}
+.hero{min-height:620px;padding:70px 7%}
+.hero-stamp{right:7%;top:8%;font-size:12px}
+.hero h1{letter-spacing:-4px}
+.hero-bottom{font-size:7px}
+.section{padding:70px 6%}
+.game-stats{gap:7px}
+.stat{padding:13px}
+.stat strong{font-size:22px}
+.goal-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-grid{grid-template-columns:1fr}
+.paper-layout{grid-template-columns:1fr}
+.newspaper{padding:22px}
+.section-head{align-items:flex-start}
+.game-info{flex-direction:column}
+}
+
+
+/* VALÓSÁGHŰ ARCHÍVUMI FOTÓK */
+.gallery-image img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:blur(9px) grayscale(.45) brightness(.62) contrast(1.08);
+  transform:scale(1.12);transition:filter 1.2s ease,transform 1.2s ease;
+}
+/* A felvételek feloldás után is szándékosan elmosódottak maradnak. */
+.gallery-card:not(.locked) .gallery-image img{
+  filter:blur(9px) grayscale(.35) brightness(.68) contrast(1.08);
+  transform:scale(1.12);
+}
+.gallery-image .screen-date{
+  position:absolute;z-index:2;text-shadow:0 2px 12px #000;
+  filter:blur(7px);user-select:none;pointer-events:none;
+}
+.gallery-card:not(.locked) .screen-date{filter:blur(7px)}
+.daily-boost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;border:1px solid #e43b4070;border-radius:8px;
+  background:#e43b4012;color:var(--text);font:10px 'DM Mono',monospace;
+  letter-spacing:1px;margin:0 0 18px;
+}
+.daily-boost strong{color:var(--red)}
+
+
+/* KÜLÖN, TELJES KÉPERNYŐS BELÉPŐOLDAL */
+body:not(.entered){overflow:hidden}
+#siteShell{display:none}
+body.entered #siteShell{display:block}
+.entry-screen{
+  position:fixed;inset:0;z-index:99999;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  color:#eee;background:
+    radial-gradient(ellipse at 50% 42%,#392024 0%,#171318 35%,#07080b 78%);
+  transition:opacity .85s ease,visibility .85s ease;
+}
+.entry-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.entry-screen:before,.entry-screen:after{
+  content:"";position:absolute;pointer-events:none
+}
+.entry-screen:before{
+  inset:28px;border:1px solid #ffffff18;
+  box-shadow:inset 0 0 90px #0009,0 0 70px #0008
+}
+.entry-screen:after{
+  width:1px;height:100%;left:50%;top:0;background:#e43b401c
+}
+.entry-grain{
+  position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")
+}
+.entry-content{position:relative;z-index:2;text-align:center;width:min(760px,88vw);padding:50px 20px}
+.entry-kicker,.entry-classified,.entry-warning,.entry-corner{
+  font-family:'DM Mono',monospace;letter-spacing:3px;color:#a6a0a4;font-size:9px
+}
+.entry-mark{
+  color:#e43b40;font-size:14px;letter-spacing:9px;margin:34px 0 17px;
+  text-shadow:0 0 25px #e43b4060
+}
+.entry-classified{color:#d15a5e;margin-bottom:25px}
+.entry-content h1{
+  font-size:clamp(64px,12vw,132px);line-height:.78;letter-spacing:-7px;
+  margin:0 0 28px;font-weight:800;text-shadow:0 10px 45px #000
+}
+.entry-content h1 span{color:#e43b40}
+.entry-copy{color:#b9b4b8;font-size:14px;line-height:1.8;margin:0 auto 34px;max-width:440px}
+.entry-button{
+  border:1px solid #e43b40;background:#b92730;color:#fff;padding:19px 30px;
+  font:700 11px 'DM Mono',monospace;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 0 35px #e43b4035;transition:.25s
+}
+.entry-button span{font-size:17px;margin-left:12px}
+.entry-button:hover{background:#e43b40;transform:translateY(-3px);box-shadow:0 0 45px #e43b4070}
+.entry-warning{font-size:8px;letter-spacing:2px;margin-top:27px;color:#777176}
+.entry-corner{position:absolute;bottom:48px;font-size:8px;color:#777176;letter-spacing:2px}
+.entry-corner-left{left:6%}.entry-corner-right{right:6%;text-align:right}
+@media(max-width:600px){
+  .entry-screen:before{inset:12px}
+  .entry-content h1{letter-spacing:-4px}
+  .entry-corner{bottom:28px;font-size:7px}
+}
+
+
+/* A DAMJANICH ÜGY cím filmes becsapódása */
+.entry-content h1{
+  transform-origin:50% 50%;
+  animation:damjanichSlam 1.35s cubic-bezier(.12,.78,.18,1) both;
+  will-change:transform,opacity,filter;
+}
+@keyframes damjanichSlam{
+  0%{opacity:0;transform:translateY(-125vh) scale(1.34) rotate(-5deg);filter:blur(16px)}
+  58%{opacity:1;transform:translateY(12px) scale(.96) rotate(1deg);filter:blur(0)}
+  73%{transform:translateY(-7px) scale(1.015) rotate(-.3deg)}
+  86%{transform:translateY(3px) scale(.995)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.entry-screen.impact-hit:after{
+  animation:entryFlash .48s ease-out both;
+}
+@keyframes entryFlash{
+  0%{opacity:.9;background:#e43b4040}
+  100%{opacity:0;background:#e43b4000}
+}
+.entry-content h1.replay-impact{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .entry-content h1{animation:none}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- KÜLÖN BELÉPŐOLDAL -->
+<section id="entryScreen" class="entry-screen" aria-label="Belépés a Damjanich-ügy archívumába">
+  <div class="entry-grain"></div>
+  <div class="entry-content">
+    <p class="entry-kicker">CSOBÁDI PRODUCTIONS BEMUTATJA</p>
+    <div class="entry-mark">D / U</div>
+    <p class="entry-classified">BIZALMAS DOSSZIÉ · D-240</p>
+    <h1>DAMJANICH<br><span>ÜGY</span></h1>
+    <p class="entry-copy">Egy archívum, amelynek talán soha nem lett volna szabad megnyílnia.</p>
+    <button class="entry-button" id="entryButton">BELÉPEK AZ ÉJSZAKÁBA <span>↗</span></button>
+    <p class="entry-warning">HOZZÁFÉRÉS KIZÁRÓLAG SAJÁT FELELŐSSÉGRE</p>
+  </div>
+  <div class="entry-corner entry-corner-left">ARCHÍVUM / 001–240</div>
+  <div class="entry-corner entry-corner-right">A FELVÉTEL HIBÁS LEHET</div>
+</section>
+
+<div id="siteShell">
+<div class="noise"></div>
+
+<header>
+<a href="#home" class="logo">D/U <span>ARCHÍVUM</span></a>
+
+<nav>
+<a href="#game">JÁTÉK</a>
+<a href="#gallery">GALÉRIA</a>
+<a href="#newspaper">ÚJSÁG</a>
+<a href="#music">HANGTÁR</a>
+<a href="#ranking">TOPLISTA</a>
+</nav>
+
+<button class="icon-btn" id="themeToggle">☼</button>
+</header>
+
+<main>
+
+<!-- KEZDŐLAP -->
+
+<section class="hero" id="home">
+
+<div class="hero-grid"></div>
+
+<div class="hero-content">
+<p class="eyebrow">BIZALMAS ARCHÍVUM / 001–240</p>
+
+<h1>DAMJANICH<br><span>ÜGY.</span></h1>
+
+<p class="hero-description">
+240 eltűnés. Egy épület. Egy történet,
+amelyet valaki megpróbált kitörölni.
+Az archívum újra megnyílt.
+</p>
+
+<button class="primary-btn" id="enterBtn">
+MEGKEZDEM A NYOMOZÁST ↗
+</button>
+
+<p class="hero-date">
+HOZZÁFÉRÉS: ISMERETLEN /
+<span class="blur-date" aria-label="Elmosódott, nem olvasható dátum">2027.01.02.</span>
+</p>
+</div>
+
+<div class="hero-stamp">
+NE<br>HIGGY<br>EL<br>MINDENT
+</div>
+
+<div class="hero-bottom">
+<span>ARCHÍVUMI JELZET: D-240</span>
+<span>FIGYELMEZTETÉS: A FELVÉTEL HIBÁS LEHET</span>
+</div>
+
+</section>
+
+<!-- JÁTÉK -->
+
+<section class="section game-section" id="game">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">01 / INTERAKTÍV KÍSÉRLET</p>
+<h2>MENEKÜLÉS AZ <em>ÉJSZAKÁBAN</em></h2>
+</div>
+<span class="section-index">GAME D-001</span>
+</div>
+
+<p class="section-desc">
+Az épület környékén vagy. Valami üldöz. Kerüld ki az akadályokat,
+gyűjtsd össze az elveszett dokumentumokat, és próbálj minél messzebbre jutni.
+</p>
+<div class="daily-boost" id="dailyBoost">✦ NAPI PONTBÓNUSZ: <strong id="boostStatus">ELLENŐRZÉS…</strong></div>
+
+
+<div class="game-stats">
+<div class="stat">
+<small>SAJÁT REKORD</small>
+<strong id="bestScore">0</strong>
+</div>
+<div class="stat">
+<small>AKTUÁLIS PONT</small>
+<strong class="red" id="currentScore">0</strong>
+</div>
+<div class="stat">
+<small>ÖSSZEGYŰJTÖTT JEL</small>
+<strong id="collected">0</strong>
+</div>
+</div>
+
+<div class="game-container">
+
+<div class="game-top">
+<span>DAMJANICH RUNNER // 001</span>
+<span class="game-status" id="gameStatus">SYSTEM READY</span>
+</div>
+
+<canvas id="gameCanvas" width="900" height="500"></canvas>
+
+<div class="game-controls">
+<p>
+← → MOZGÁS<br>
+↑ UGRÁS / DOKUMENTUMOK
+</p>
+
+<button class="game-button" id="startGame">JÁTÉK INDÍTÁSA</button>
+
+<p>
+MOBILON: HÚZD<br>
+BALRA VAGY JOBBRA
+</p>
+</div>
+
+</div>
+
+<div class="mobile-controls">
+<button id="leftBtn">←</button>
+<button id="jumpBtn">↑</button>
+<button id="rightBtn">→</button>
+</div>
+
+<div class="game-info">
+<span>HELYSZÍN: DAMJANICH UTCA / ISMERETLEN</span>
+<span>VERZIÓ: 1.0.0</span>
+</div>
+
+<div class="goal-grid">
+<div class="goal">
+<span>01 / KÜLDETÉS</span>
+<b>100 PONT</b>
+<div class="goal-track"><i id="goalbar0"></i></div>
+</div>
+<div class="goal">
+<span>02 / KÜLDETÉS</span>
+<b>250 PONT</b>
+<div class="goal-track"><i id="goalbar1"></i></div>
+</div>
+<div class="goal">
+<span>03 / KÜLDETÉS</span>
+<b>500 PONT</b>
+<div class="goal-track"><i id="goalbar2"></i></div>
+</div>
+<div class="goal">
+<span>04 / KÜLDETÉS</span>
+<b>1 000 PONT</b>
+<div class="goal-track"><i id="goalbar3"></i></div>
+</div>
+</div>
+
+</section>
+
+<!-- GALÉRIA -->
+
+<section class="section" id="gallery">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">02 / VIZUÁLIS BIZONYÍTÉKOK</p>
+<h2>A HIÁNYZÓ <em>KÉPKOCKÁK</em></h2>
+</div>
+<span class="section-index">04 FELVÉTEL</span>
+</div>
+
+<p class="section-desc">
+A felvételek sérültek. A közös pontszám növekedésével
+az eredeti képek fokozatosan visszaállnak.
+</p>
+
+<div class="gallery-grid">
+
+<article class="gallery-card locked" data-goal="250000">
+<div class="gallery-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Esős, éjszakai utca"></div>
+<div class="gallery-meta"><b>01 / ESŐ UTÁN</b><span>250 000 PONT</span></div>
+<p class="lock-status">A FELVÉTEL TORZULT · ZÁROLVA</p>
+</article>
+
+<article class="gallery-card locked" data-goal="500000">
+<div class="gallery-image"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Sötét, elhagyatott folyosó"></div>
+<div class="gallery-meta"><b>02 / ZÁRKA</b><span>500 000 PONT</span></div>
+<p class="lock-status">A FELVÉTEL TORZULT · ZÁROLVA</p>
+</article>
+
+<article class="gallery-card locked" data-goal="750000">
+<div class="gallery-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Régi fényképezőgép"></div>
+<div class="gallery-meta"><b>03 / UTOLSÓ EXPOZÍCIÓ</b><span>750 000 PONT</span></div>
+<p class="lock-status">A FELVÉTEL TORZULT · ZÁROLVA</p>
+</article>
+
+<article class="gallery-card locked" data-goal="1000000">
+<div class="gallery-image"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Üres, régi moziterem"><span class="screen-date blur-date">2027.01.02.</span></div>
+<div class="gallery-meta"><b>04 / VETÍTÉS</b><span>1 000 000 PONT</span></div>
+<p class="lock-status">A FELVÉTEL TORZULT · ZÁROLVA</p>
+</article>
+
+</div>
+</section>
+
+<!-- ÚJSÁG -->
+
+<section class="section" id="newspaper">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">03 / SAJTÓARCHÍVUM</p>
+<h2>A PAPÍR <em>EMLÉKSZIK</em></h2>
+</div>
+<span class="section-index">KIVÁGAT 240</span>
+</div>
+
+<article class="newspaper">
+
+<div class="paper-head">
+<span>AZ ESTI FIGYELŐ</span>
+<span>RENDKÍVÜLI KIADÁS · 07. OLDAL</span>
+</div>
+
+<div class="paper-line"></div>
+
+<p>HELYSZÍNI JELENTÉS / A KÖRNYÉK LAKÓI NEM NYILATKOZNAK</p>
+
+<h3>A DAMJANICH CSALÁD<br>LÉTESÍTMÉNYE?</h3>
+<h4>240 ELTŰNÉS?</h4>
+
+<div class="paper-layout">
+
+<div class="mansion-art">
+<div class="mansion">
+<div class="roof"></div>
+<div class="facade">
+<i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i>
+<b></b>
+</div>
+</div>
+</div>
+
+<div class="paper-copy">
+
+<p>
+Egy régi, magas épület neve újra és újra felbukkan
+azokban a töredékes feljegyzésekben, amelyek a
+Damjanich családhoz köthető történetet próbálják rekonstruálni.
+</p>
+
+<p>
+A környéken keringő történet szerint az épülethez
+240 eltűnés kapcsolódhat. A rendelkezésre álló iratok
+azonban hiányosak, a dátumok nem egyeznek.
+</p>
+
+<p>
+A szerkesztőség birtokába került másolatokon
+ugyanaz a mondat szerepel:
+<b>„NE KERESD A FŐBEJÁRATOT.”</b>
+</p>
+
+<p class="paper-note">
+EZ A DAMJANICH ÜGY FIKTÍV TÖRTÉNETVILÁGÁNAK RÉSZE.
+</p>
+
+</div>
+</div>
+
+<div class="paper-footer">
+<span>AZ IGAZSÁG NEM MINDIG OLVASHATÓ.</span>
+<span>ÁR: 0,00 Ft</span>
+</div>
+
+</article>
+</section>
+
+<!-- HANGTÁR -->
+
+<section class="section" id="music">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">04 / HANGDOKUMENTUMOK</p>
+<h2>VISSZAHALLGATOTT <em>EMLÉKEK</em></h2>
+</div>
+<span class="section-index">03 KAZETTA</span>
+</div>
+
+<p class="section-desc">
+Három eredeti, böngészőben generált, lassú cool-jazz / noir-jazz zenei vázlat zongorával, nagybőgővel és halk cintányérhangokkal.
+</p>
+
+<div class="cassette-list">
+
+<button class="cassette" data-track="0">
+<span class="cassette-no">01</span>
+<span class="cassette-info"><b>ÓZSZICPHIS</b><small>lassú zongora és nagybőgő / 01</small></span>
+<span class="cassette-play">▶</span>
+</button>
+
+<button class="cassette" data-track="1">
+<span class="cassette-no">02</span>
+<span class="cassette-info"><b>FUSS, AZ EL TUDSZ!</b><small>esős utcák · noir jazz / 02</small></span>
+<span class="cassette-play">▶</span>
+</button>
+
+<button class="cassette" data-track="2">
+<span class="cassette-no">03</span>
+<span class="cassette-info"><b>TÉNFY HALOT!</b><small>éjszakai cool jazz / 03</small></span>
+<span class="cassette-play">▶</span>
+</button>
+
+</div>
+
+<p class="music-note" id="musicNote">VÁLASSZ KI EGY KAZETTÁT.</p>
+
+</section>
+
+<!-- TOPLISTA -->
+
+<section class="section" id="ranking">
+
+<div class="section-head">
+<div>
+<p class="eyebrow">05 / JÁTÉKOSOK JEGYZÉKE</p>
+<h2>AKIK <em>EMLÉKEZNEK</em></h2>
+</div>
+<span class="section-index">LOCAL RANKING</span>
+</div>
+
+<div class="rank-account">
+<div>
+<small>AZONOSÍTOTT JÁTÉKOS</small>
+<strong id="accountName">DEMO NYOMOZÓ</strong>
+</div>
+<button class="game-button" id="rankLogin">NÉV MÓDOSÍTÁSA</button>
+</div>
+
+<div class="leaderboard">
+<div class="leader-head">
+<span>HELY</span><span>NYOMOZÓ</span><span>PONT</span>
+</div>
+<div id="leaderRows"></div>
+</div>
+
+<p class="section-desc" style="margin-top:20px">
+A jelenlegi változat helyi profilt és böngészőben tárolt eredményeket használ; közös online toplistához Firebase-adatbázis szükséges.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+<span>DAMJANICH ÜGY © 2027 / INTERAKTÍV FICTION</span>
+<span>HA EZT OLVASOD, MÁR BELÉPTÉL.</span>
+<a href="#home">VISSZA A KEZDETHEZ ↑</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+</div><!-- /siteShell -->
+
+<script>
+
+/* ALAPBEÁLLÍTÁSOK */
+
+const $=s=>document.querySelector(s);
+
+let points=Number(localStorage.getItem("du-points")||0);
+let best=Number(localStorage.getItem("du-best")||0);
+let total=Number(localStorage.getItem("du-total")||0);
+let player=localStorage.getItem("du-player")||"DEMO NYOMOZÓ";
+let theme=localStorage.getItem("du-theme")||"dark";
+
+let audio=null;
+let currentTrack=-1;
+
+const goals=[250000,500000,750000,1000000];
+
+// A korábbi kód egy nem létező #today elemhez nyúlt; ez leállította a teljes JavaScriptet.
+
+/* ÜZENET */
+
+function toast(message){
+const el=$("#toast");
+el.textContent=message;
+el.classList.add("show");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
+}
+
+/* TÉMAVÁLTÁS */
+
+$("#themeToggle").onclick=()=>{
+theme=theme==="dark"?"light":"dark";
+document.documentElement.dataset.theme=theme;
+localStorage.setItem("du-theme",theme);
+$("#themeToggle").textContent=theme==="dark"?"☼":"☾";
+};
+
+document.documentElement.dataset.theme=theme;
+$("#themeToggle").textContent=theme==="dark"?"☼":"☾";
+
+/* NYITÓOLDALI BECsapódás + FILMES ALÁFESTÉS */
+let introAudio=null, introMusicTimer=null, introMaster=null;
+function playIntroSoundtrack(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx) return;
+  if(introAudio){ try{introAudio.close()}catch(e){} }
+  introAudio=new AudioCtx();
+  const ac=introAudio;
+  introMaster=ac.createGain();
+  introMaster.gain.setValueAtTime(0.0001,ac.currentTime);
+  introMaster.gain.exponentialRampToValueAtTime(0.16,ac.currentTime+1.4);
+  introMaster.connect(ac.destination);
+
+  // Sötét, lassú, filmszerű zenei aláfestés – finom lebegő akkordokkal.
+  const pad=ac.createGain(); pad.gain.value=.45; pad.connect(introMaster);
+  const filter=ac.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=850;
+  filter.connect(pad);
+  const notes=[110,146.83,164.81,130.81,98,146.83,174.61,130.81];
+  let noteIndex=0;
+  function playPadNote(){
+    if(!ac || ac.state==="closed") return;
+    const t=ac.currentTime;
+    const freq=notes[noteIndex++%notes.length];
+    [1,1.5,2].forEach((ratio,i)=>{
+      const osc=ac.createOscillator(), gain=ac.createGain();
+      osc.type=i===0?"triangle":"sine";
+      osc.frequency.setValueAtTime(freq*ratio,t);
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.linearRampToValueAtTime(i===0?.12:.045,t+.35);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+2.25);
+      osc.connect(gain);gain.connect(filter);
+      osc.start(t);osc.stop(t+2.3);
+    });
+  }
+  playPadNote();
+  introMusicTimer=setInterval(playPadNote,1550);
+}
+function playTitleImpact(){
+  if(!introAudio || introAudio.state==="closed") return;
+  const ac=introAudio, t=ac.currentTime;
+  // Mély, rövid mozis ütés.
+  const osc=ac.createOscillator(), og=ac.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(105,t);
+  osc.frequency.exponentialRampToValueAtTime(38,t+.42);
+  og.gain.setValueAtTime(.0001,t);
+  og.gain.exponentialRampToValueAtTime(.8,t+.018);
+  og.gain.exponentialRampToValueAtTime(.0001,t+.62);
+  osc.connect(og);og.connect(introMaster);osc.start(t);osc.stop(t+.65);
+
+  // Rövid, tompa filmes csattanás zajréteggel.
+  const length=Math.floor(ac.sampleRate*.34);
+  const buffer=ac.createBuffer(1,length,ac.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++) data[i]=(Math.random()*2-1)*(1-i/length);
+  const noise=ac.createBufferSource(), ng=ac.createGain(), nf=ac.createBiquadFilter();
+  nf.type="lowpass";nf.frequency.value=520;
+  ng.gain.setValueAtTime(.0001,t);
+  ng.gain.exponentialRampToValueAtTime(.34,t+.012);
+  ng.gain.exponentialRampToValueAtTime(.0001,t+.32);
+  noise.buffer=buffer;noise.connect(nf);nf.connect(ng);ng.connect(introMaster);
+  noise.start(t);noise.stop(t+.35);
+}
+function stopIntroSoundtrack(){
+  if(introMusicTimer) clearInterval(introMusicTimer);
+  introMusicTimer=null;
+  if(introMaster && introAudio && introAudio.state!=="closed"){
+    const t=introAudio.currentTime;
+    introMaster.gain.cancelScheduledValues(t);
+    introMaster.gain.setTargetAtTime(.0001,t,.18);
+    setTimeout(()=>{if(introAudio && introAudio.state!=="closed") introAudio.close()},900);
+  }
+}
+$("#entryButton").onclick=()=>{
+  const title=$("#entryScreen h1");
+  const gate=$("#entryScreen");
+  playIntroSoundtrack();
+  // A gombnyomásra a cím újra becsapódik, és ehhez szinkronban szól a hangeffekt.
+  title.classList.add("replay-impact");
+  void title.offsetWidth;
+  title.classList.remove("replay-impact");
+  title.style.animation="damjanichSlam 1.35s cubic-bezier(.12,.78,.18,1) both";
+  gate.classList.remove("impact-hit");
+  void gate.offsetWidth;
+  gate.classList.add("impact-hit");
+  setTimeout(playTitleImpact,760);
+  $("#entryButton").disabled=true;
+  $("#entryButton").textContent="ARCHÍVUM MEGNYITÁSA…";
+  setTimeout(()=>{
+    stopIntroSoundtrack();
+    document.body.classList.add("entered");
+    gate.classList.add("leaving");
+    setTimeout(()=>gate.remove(),900);
+  },2850);
+};
+
+/* GÖRGETÉS */
+
+$("#enterBtn").onclick=()=>{
+$("#game").scrollIntoView({behavior:"smooth"});
+};
+
+/* JÁTÉK - DAMJANICH NIGHT RUNNER */
+const canvas=$("#gameCanvas");
+const ctx=canvas.getContext("2d");
+const W=900,H=500;
+let running=false, score=0, collected=0, lane=1, obstacles=[], papers=[];
+let speed=4.2, lastTime=0, spawnTimer=0, paperTimer=0, raf=0;
+const laneX=[300,450,600];
+
+function fmt(n){return new Intl.NumberFormat("hu-HU").format(Math.floor(n));}
+function isBoostTime(){
+  const now=new Date();
+  return now.getHours()===18;
+}
+function boostFactor(){return isBoostTime()?2:1;}
+function updateBoost(){
+  const el=$("#boostStatus");
+  if(el) el.textContent=isBoostTime()?"AKTÍV · 2× PONT":"18:00–19:00 · 2× PONT";
+}
+setInterval(updateBoost,15000);
+updateBoost();
+
+function updateGameStats(){
+  $("#currentScore").textContent=fmt(score);
+  $("#collected").textContent=collected;
+  $("#bestScore").textContent=fmt(best);
+}
+function resetGame(){
+  score=0;collected=0;lane=1;obstacles=[];papers=[];
+  speed=4.2;lastTime=0;spawnTimer=0;paperTimer=0;
+  updateGameStats();drawGame();
+}
+function drawBackground(t){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#202633");g.addColorStop(1,"#07090e");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // Távoli, filmszerű városi sziluett
+  for(let i=0;i<12;i++){
+    const x=i*82-15, h=90+(i%4)*28;
+    ctx.fillStyle=i%2?"#151a24":"#1c202b";
+    ctx.fillRect(x,175-h/3,66,h+95);
+    for(let j=0;j<3;j++){
+      ctx.fillStyle=(i+j)%3===0?"#9b5550":"#4d515b";
+      ctx.globalAlpha=.35;ctx.fillRect(x+12+j*17,150,7,13);
+    }
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#151820";
+  ctx.beginPath();ctx.moveTo(230,0);ctx.lineTo(670,0);ctx.lineTo(875,H);ctx.lineTo(25,H);ctx.closePath();ctx.fill();
+  // Három sáv
+  ctx.strokeStyle="#858995";ctx.lineWidth=3;ctx.globalAlpha=.38;
+  [0,1].forEach(i=>{
+    const x=377+i*146;
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(310+i*290,H);ctx.stroke();
+  });
+  ctx.globalAlpha=1;
+  for(let i=0;i<13;i++){
+    const y=(i*53+t*speed*1.6)%H;
+    ctx.fillStyle="#bd4145";ctx.globalAlpha=.55;
+    ctx.fillRect(447,y,6,17);
+  }
+  ctx.globalAlpha=1;
+}
+function drawRunner(){
+  const x=laneX[lane], y=390;
+  ctx.fillStyle="#0009";ctx.beginPath();ctx.ellipse(x,440,29,9,0,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle="#c6c8ce";ctx.fillRect(-15,-46,30,48);
+  ctx.fillStyle="#d9b59c";ctx.beginPath();ctx.arc(0,-60,15,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#242832";ctx.beginPath();ctx.arc(0,-65,17,Math.PI,0);ctx.fill();
+  const step=Math.sin(performance.now()/75)*7;
+  ctx.strokeStyle="#777e8b";ctx.lineWidth=9;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(-11+step,18);ctx.moveTo(7,0);ctx.lineTo(11-step,18);ctx.stroke();
+  ctx.restore();
+}
+function drawObjects(){
+  obstacles.forEach(o=>{
+    const x=laneX[o.lane];
+    ctx.fillStyle=o.type===0?"#77423e":"#555b66";
+    ctx.fillRect(x-28,o.y-34,56,48);
+    ctx.strokeStyle="#d16a60";ctx.lineWidth=3;ctx.strokeRect(x-28,o.y-34,56,48);
+    ctx.fillStyle="#f1c7a8";ctx.font="12px monospace";ctx.textAlign="center";ctx.fillText("D-240",x,o.y-7);
+  });
+  papers.forEach(p=>{
+    const x=laneX[p.lane];ctx.save();ctx.translate(x,p.y);ctx.rotate(Math.sin(p.y/18)*.12);
+    ctx.shadowColor="#e9c98f";ctx.shadowBlur=18;ctx.fillStyle="#e9c98f";ctx.fillRect(-13,-17,26,34);
+    ctx.shadowBlur=0;ctx.fillStyle="#58442e";[-8,-2,4].forEach(y=>ctx.fillRect(-7,y,14,2));ctx.restore();
+  });
+}
+function drawGame(){
+  drawBackground(performance.now()/16);
+  drawObjects();drawRunner();
+}
+function moveLeft(){if(running)lane=Math.max(0,lane-1);}
+function moveRight(){if(running)lane=Math.min(2,lane+1);}
+function jumpPlayer(){
+  if(!running)return;
+  // A rövid ugrás animációja a játékos rajzolásánál jelenik meg.
+  jumpUntil=performance.now()+430;
+}
+let jumpUntil=0;
+function spawn(){
+  if(spawnTimer<=0){obstacles.push({lane:Math.floor(Math.random()*3),y:-35,type:Math.floor(Math.random()*2)});spawnTimer=Math.max(42,82-score/220);}
+  if(paperTimer<=0){papers.push({lane:Math.floor(Math.random()*3),y:-25});paperTimer=95;}
+}
+function finishGame(){
+  if(!running)return;
+  running=false;cancelAnimationFrame(raf);
+  const earned=Math.floor(score);
+  if(earned>best){best=earned;localStorage.setItem("du-best",String(best));toast("ÚJ REKORD! "+fmt(best)+" PONT");}
+  points+=earned;total+=earned;
+  localStorage.setItem("du-points",String(points));
+  localStorage.setItem("du-total",String(total));
+  updateGameStats();updateUI();
+  $("#gameStatus").textContent="GAME OVER";
+  $("#startGame").textContent="ÚJRAJÁTSZÁS";$("#startGame").disabled=false;
+  drawGame();
+  ctx.fillStyle="#050609df";ctx.fillRect(0,0,W,H);ctx.textAlign="center";
+  ctx.fillStyle="#e43b40";ctx.font="bold 44px Arial";ctx.fillText("VÉGE A MENEKÜLÉSNEK",W/2,195);
+  ctx.fillStyle="#fff";ctx.font="22px Arial";ctx.fillText("PONTSZÁM: "+fmt(earned),W/2,245);
+  ctx.font="15px Arial";ctx.fillStyle="#bbb";ctx.fillText("DOKUMENTUMOK: "+collected,W/2,282);
+  ctx.textAlign="left";
+}
+function frame(t){
+  if(!running)return;
+  const dt=Math.min((t-(lastTime||t))/16.67,2.2);lastTime=t;
+  speed=Math.min(10,4.2+score/1300);
+  score+=(dt/60)*boostFactor();
+  spawnTimer-=dt;paperTimer-=dt;spawn();
+  obstacles.forEach(o=>o.y+=speed*dt);
+  papers.forEach(p=>p.y+=speed*dt);
+  let hit=false;
+  obstacles.forEach(o=>{
+    if(o.lane===lane&&o.y>345&&o.y<438&&t>jumpUntil)hit=true;
+  });
+  if(hit){finishGame();return;}
+  papers=papers.filter(p=>{
+    if(p.lane===lane&&p.y>345&&p.y<438){
+      collected++;score+=10*boostFactor();return false;
+    }
+    return p.y<H+40;
+  });
+  obstacles=obstacles.filter(o=>o.y<H+60);
+  updateGameStats();drawGame();
+  raf=requestAnimationFrame(frame);
+}
+function startGame(){
+  if(running)return;
+  resetGame();running=true;lastTime=0;
+  $("#gameStatus").textContent=isBoostTime()?"RUNNING · 2× PONT":"RUNNING";
+  $("#startGame").textContent="JÁTÉK FUT…";$("#startGame").disabled=true;
+  raf=requestAnimationFrame(frame);
+}
+document.addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
+  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")moveLeft();
+  if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")moveRight();
+  if(e.key==="ArrowUp"||e.key===" ")jumpPlayer();
+});
+$("#leftBtn").onclick=moveLeft;$("#rightBtn").onclick=moveRight;
+$("#jumpBtn").onclick=jumpPlayer;$("#startGame").onclick=startGame;
+let touchX=0,touchY=0;
+canvas.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
+canvas.addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+  if(Math.abs(dx)>25){dx<0?moveLeft():moveRight();}else if(dy<-25)jumpPlayer();
+},{passive:true});
+drawGame();
+updateGameStats();
+
+/* TOPLISTA ÉS ADATOK */
+
+function updateUI(){
+
+$("#bestScore").textContent=fmt(best);
+$("#accountName").textContent=player;
+
+goals.forEach((g,i)=>{
+$("#goalbar"+i).style.width=Math.min(100,total/g*100)+"%";
+});
+
+document.querySelectorAll(".gallery-card").forEach(card=>{
+
+const unlocked=total>=Number(card.dataset.goal);
+
+card.classList.toggle("locked",!unlocked);
+
+card.querySelector(".lock-status").textContent=unlocked
+?"FELVÉTEL VISSZAÁLLÍTVA · FELFEDEZVE"
+:"A FELVÉTEL TORZULT · ZÁROLVA";
+
+});
+
+renderLeaderboard();
+
+}
+
+function renderLeaderboard(){
+
+$("#leaderRows").innerHTML=`
+<div class="leader-row">
+<span class="rank-number">01</span>
+<span>${escapeHTML(player)} <i>TE</i></span>
+<b>${fmt(points)}</b>
+</div>`;
+
+}
+
+function escapeHTML(s){
+
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+}
+
+/* JÁTÉKOS NÉV */
+
+$("#rankLogin").onclick=()=>{
+
+const name=prompt("Add meg a nyomozói nevedet:",player);
+
+if(name&&name.trim()){
+
+player=name.trim().slice(0,30);
+localStorage.setItem("du-player",player);
+
+updateUI();
+toast("NYOMOZÓ AZONOSÍTVA.");
+
+}
+
+};
+
+/* JAZZ HANGTÁR – WEB AUDIO */
+const tracks=[
+ {title:"MIDNIGHT ARCHIVE · COOL JAZZ",root:146.83},
+ {title:"RAIN ON DAMJANICH STREET · NOIR JAZZ",root:130.81},
+ {title:"THE LAST SCREENING · AFTER HOURS",root:164.81}
+];
+let jazzNodes=[];
+function stopJazz(){
+  jazzNodes.forEach(n=>{try{n.stop();}catch(e){} try{n.disconnect();}catch(e){}});
+  jazzNodes=[];if(audio){audio.close();audio=null;}currentTrack=-1;
+  document.querySelectorAll(".cassette-play").forEach(x=>x.textContent="▶");
+}
+function playTrack(index){
+  if(currentTrack===index&&audio){stopJazz();$("#musicNote").textContent="LEJÁTSZÁS LEÁLLÍTVA.";return;}
+  stopJazz();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast("A böngésző nem támogatja a hangot.");return;}
+  const ac=new AC();audio=ac;currentTrack=index;
+  const master=ac.createGain();master.gain.value=.20;master.connect(ac.destination);
+  const compressor=ac.createDynamicsCompressor();compressor.connect(master);
+  const delay=ac.createDelay();delay.delayTime.value=.22;
+  const feedback=ac.createGain();feedback.gain.value=.12;delay.connect(feedback);feedback.connect(delay);delay.connect(compressor);
+  const root=tracks[index].root;
+  const chords=[
+    [1,1.25,1.5,1.875], [1.122,1.335,1.682,2.0],
+    [.891,1.122,1.335,1.682], [1,1.25,1.5,1.875]
+  ];
+  function note(freq,when,duration,vol,type,filterFreq=2200){
+    const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();
+    osc.type=type;osc.frequency.setValueAtTime(freq,when);
+    filter.type="lowpass";filter.frequency.value=filterFreq;
+    gain.gain.setValueAtTime(.0001,when);
+    gain.gain.exponentialRampToValueAtTime(vol,when+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    osc.connect(filter);filter.connect(gain);gain.connect(compressor);gain.connect(delay);
+    osc.start(when);osc.stop(when+duration+.04);jazzNodes.push(osc);
+  }
+  // Lassú, hetedik akkordos jazz-zongora harmóniák
+  const beat=0.72;
+  for(let bar=0;bar<4;bar++){
+    const chord=chords[(bar+index)%chords.length];
+    chord.forEach((ratio,i)=>{
+      const freq=root*ratio*(i===3?2:1);
+      note(freq,ac.currentTime+bar*beat*4,2.45,.027,"triangle",1500);
+    });
+    // Walking bass
+    [1,1.5,1.78,1.5].forEach((ratio,b)=>{
+      note(root*.5*ratio,ac.currentTime+bar*beat*4+b*beat,.48,.075,"triangle",500);
+    });
+    // Halk, ecsetelt cintányér jellegű zajütések
+    for(let b=0;b<8;b++){
+      const when=ac.currentTime+bar*beat*4+b*beat/2;
+      const buffer=ac.createBuffer(1,Math.floor(ac.sampleRate*.12),ac.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let k=0;k<data.length;k++)data[k]=(Math.random()*2-1)*(1-k/data.length);
+      const noise=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+      noise.buffer=buffer;filter.type="highpass";filter.frequency.value=6500;
+      gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(b%2===0?.012:.006,when+.008);
+      gain.gain.exponentialRampToValueAtTime(.0001,when+.11);
+      noise.connect(filter);filter.connect(gain);gain.connect(compressor);noise.start(when);jazzNodes.push(noise);
+    }
+  }
+  document.querySelectorAll(".cassette-play").forEach((x,i)=>x.textContent=i===index?"Ⅱ":"▶");
+  $("#musicNote").textContent="LEJÁTSZÁS: "+tracks[index].title+" · A LEJÁTSZÁS RÖVID DEMÓ.";
+  ac.onstatechange=()=>{if(ac.state==="closed"){currentTrack=-1;}};
+}
+document.querySelectorAll(".cassette").forEach(el=>el.onclick=()=>playTrack(Number(el.dataset.track)));
+
+/* INDÍTÁS */
+
+updateUI();
+
+</script>
+
+</body>
+</html>
